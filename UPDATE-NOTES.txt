@@ -1,0 +1,31 @@
+SUJATHA DIGITAL KHATA - UPDATE NOTES
+
+This update adds:
+1. Edit transaction (income and expense).
+2. Soft-delete transaction with confirmation. Deleted rows are hidden from active totals.
+3. Audit records for edits/deletions; payment history is retained.
+4. Dashboard analytics: customer service visits today/week/month, unique customer names today,
+   actual payments received today/week/month, expenses today/week/month, and weekday visit trends.
+5. One visit is counted for every INCOME transaction with a non-empty customer name.
+   A later instalment payment does not create another visit.
+
+DATABASE SAFETY
+- The existing khata_entries and khata_payments records are preserved.
+- On first backend startup, the app adds the deleted_at column if it is missing and creates
+  khata_entry_audit if it is missing.
+- Take a database backup before replacing the old project.
+- Do not delete the existing Enzonic database or recreate the schema.
+- The app uses the existing main database. Keep your DB_PASSWORD environment variable configured.
+
+RUNNING
+Backend: import the backend folder into Eclipse as an Existing Maven Project and run KhataApplication.
+Frontend: in the frontend folder run:
+  npm.cmd install
+  npm.cmd run dev
+
+Then open the Vite URL shown in the terminal (usually http://localhost:5173 or :5174).
+
+IMPORTANT
+This is still a local single-user starter application. Before putting real customer data on a public
+internet deployment, add authentication, HTTPS, access controls, automated backups, and stronger
+audit/recovery controls.
